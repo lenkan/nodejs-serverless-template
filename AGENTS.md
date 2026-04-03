@@ -41,8 +41,7 @@ pnpm --filter @repo/web build
 
 - Hono on `@hono/node-server`, port 3001
 - **Node.js 24** — use all modern built-ins freely: native TypeScript type-stripping (`node --watch`), `Array.fromAsync`, `Promise.withResolvers`, `Object.groupBy`, `node:fs/promises` glob, `crypto.randomUUID`, etc.
-- `--experimental-strip-types` is **never** needed — Node.js 24 strips TypeScript natively without any flags
-- Run directly with `node --watch` — no build tool needed
+- Node.js 24 strips TypeScript natively — run directly with `node --watch`
 - Pino logger via `hono-pino` middleware — use `c.get('logger')` inside route handlers
 - DynamoDB via AWS SDK v3 (`@aws-sdk/client-dynamodb` + `@aws-sdk/lib-dynamodb`)
 - Connection and table bootstrap logic lives in `src/connect.ts`; import `db` and `TABLE_NAME` from there
@@ -64,21 +63,20 @@ pnpm --filter @repo/web build
 
 ### File naming
 
-- Do **not** use `index.ts` as an entry point
 - Use `main.ts` for barrel/re-export files
 - Use a descriptive verb for files that do something: `serve.ts` (starts server), `connect.ts` (opens DB), etc.
 
 ### TypeScript
 
 - All packages extend `@repo/typescript-config` presets: `base.json`, `react-library.json`, or `node.json`
-- `strict`, `exactOptionalPropertyTypes`, and `noUncheckedIndexedAccess` are all on — do not disable them
+- `strict`, `exactOptionalPropertyTypes`, and `noUncheckedIndexedAccess` are enabled
 - Prefer `import type` for type-only imports
 
 ### Linting & formatting
 
-- **Biome only** — no ESLint, no Prettier
+- Biome for linting and formatting
 - Single quotes, 2-space indent, 100-char line width, trailing commas, semicolons
-- Root `biome.json` is the source of truth; nested packages must **not** add a separate `biome.json` unless overriding a specific rule
+- Root `biome.json` is the source of truth
 
 ### Adding a new package
 
